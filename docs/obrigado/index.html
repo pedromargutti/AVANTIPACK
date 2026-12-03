@@ -217,6 +217,73 @@
     .fundo i { display: none; }
     .cursor { display: none; }
   }
+
+  /* demonstração no visual novo do app (1.7): cinza do Windows 11, logo de fundo, anéis e ícones por área */
+  .janela { --jf: #1b1c1f; --jl: #17181a; --jp: #232428; --jh: #2a2c31; --jli: #2e3035; --jt: #f3f4f6; --js: #b9bdc5; --ja: #8a8f98; --jaz: #2e68ff; --jci: #7ea6ff;
+    background: var(--jf); border: 1px solid #34363c; border-radius: 10px; font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif; }
+  .janela .titulo-jan { height: 34px; background: var(--jl); border-bottom: 1px solid var(--jli); color: var(--js); padding: 0 0 0 12px; }
+  .janela .titulo-jan .tt { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .janela .titulo-jan .tt img { width: 14px; height: 14px; }
+  .janela .titulo-jan .bts { gap: 0; letter-spacing: 0; height: 100%; }
+  .janela .titulo-jan .bts i { width: 42px; display: grid; place-items: center; }
+  .janela .titulo-jan .bts svg { width: 10px; height: 10px; fill: none; stroke: var(--js); stroke-width: 1; }
+  .janela svg.ic { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .janela .menu .m svg.ic { color: var(--ja); }
+  .janela .menu .m.sel svg.ic { color: var(--jci); }
+  .janela .selo .p, .janela.liberado .selo .g { display: none; }
+  .janela.liberado .selo .p { display: inline; }
+  .janela .corpo { grid-template-columns: 168px 1fr; height: 392px; }
+  .janela .menu { background: var(--jl); border-right: 1px solid var(--jli); padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; color: var(--js); font-size: 12.5px; }
+  .janela .menu .logo { padding: 2px 8px 14px; }
+  .janela .menu .m { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 6px; position: relative; }
+  .janela .menu .m .ic { width: 16px; text-align: center; font-weight: 400; font-size: 12px; color: var(--ja); }
+  .janela .menu .m.sel { background: var(--jh); color: var(--jt); box-shadow: none; }
+  .janela .menu .m.sel::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--jaz); }
+  .janela .menu .m.sel .ic { color: var(--jci); }
+  .janela .menu .pe { margin-top: auto; border-top: 1px solid var(--jli); padding-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+  .janela .menu .pe .m { flex: 1; min-width: 0; padding-right: 4px; }
+  .janela .selo { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--ja); border: 1px solid var(--jli); border-radius: 5px; padding: 1px 5px; margin-right: 0; flex: none; transition: all .4s; }
+  .janela.liberado .selo { color: #fff; background: var(--jaz); border-color: var(--jaz); }
+  .janela .tela { background: var(--jf); }
+  .janela .marca-fundo { position: absolute; right: -24px; bottom: -28px; width: 220px; height: 206px; fill: #ffffff; opacity: .045; pointer-events: none; }
+  .janela .vista { padding: 20px 22px; }
+  .janela .vista h4 { font-size: 19px; font-weight: 600; color: var(--jt); }
+  .janela .vista p { color: var(--ja); }
+  .janela .aneis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .janela .anel { display: flex; align-items: center; gap: 7px; min-width: 0; background: var(--jp); border: 1px solid var(--jli); border-radius: 8px; padding: 9px 7px; }
+  .janela .anel svg { width: 32px; height: 32px; flex: none; transform: rotate(-90deg); }
+  .janela .anel circle { fill: none; stroke: #34363c; stroke-width: 3.4; }
+  .janela .anel circle.val { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 94.25; stroke-dashoffset: 94.25; animation: anelv 1.4s cubic-bezier(.2, .8, .2, 1) .6s forwards; }
+  @keyframes anelv { to { stroke-dashoffset: calc(94.25 - 94.25 * var(--v) / 100); } }
+  .janela .anel span { font-size: 10px; color: var(--ja); line-height: 1.25; min-width: 0; }
+  .janela .anel b { display: block; font-size: 15px; color: var(--jt); }
+  .janela .cadeados { margin-top: 12px; gap: 6px; }
+  .janela .cadeados div { justify-content: flex-start; gap: 10px; background: var(--jp); border: 1px solid var(--jli); border-radius: 8px; padding: 8px 10px; color: var(--js); }
+  .janela .cadeados .tile { font-style: normal; width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--t); background: color-mix(in srgb, var(--t) 18%, #232428); }
+  .janela .cadeados em { margin-left: auto; color: #f5b544; background: rgba(245, 181, 68, .12); border-radius: 5px; }
+  .janela.liberado .cadeados em { color: #4cc38a; background: rgba(76, 195, 138, .12); }
+  .janela .abas { gap: 0; background: var(--jp); border: 1px solid var(--jli); border-radius: 8px; padding: 3px; width: max-content; }
+  .janela .aba { border: 0; border-radius: 6px; color: var(--js); padding: 6px 12px; }
+  .janela .aba.on { background: var(--jh); color: var(--jt); box-shadow: inset 0 -2px 0 var(--jaz); }
+  .janela .campo label { color: var(--ja); }
+  .janela .campo .cx { background: var(--jp); border: 1px solid var(--jli); border-bottom: 2px solid #3a3d44; border-radius: 6px; color: var(--jt); }
+  .janela .campo .cx.foco { border-color: var(--jli); border-bottom-color: var(--jaz); }
+  .janela .campo .cx.foco::after { background: var(--jt); }
+  .janela .acoes { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .janela .btn-ativar { margin-top: 0; border-radius: 6px; background: var(--jaz); }
+  .janela .btn-sec { display: inline-block; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 6px; background: var(--jp); border: 1px solid var(--jli); color: var(--js); }
+  .janela .festa { background: radial-gradient(circle at 50% 45%, #22304d, #1b1c1f 70%); }
+  .janela .festa b { color: var(--jt); }
+  .janela .legenda { background: var(--jl); border-top: 1px solid var(--jli); color: var(--ja); }
+  @media (max-width: 560px) {
+    .janela .corpo { grid-template-columns: 52px 1fr; height: 430px; }
+    .janela .menu { padding: 10px 6px; }
+    .janela .menu .logo span, .janela .selo { display: none; }
+    .janela .menu .m { font-size: 0; padding: 8px; justify-content: center; }
+    .janela .menu .m .ic { font-size: 13px; }
+    .janela .aneis { grid-template-columns: 1fr 1fr; }
+    .janela .aneis .anel:nth-child(3) { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -265,35 +332,43 @@
     </div>
 
     <figure class="janela entra" id="janela" style="margin:0;animation-delay:1.5s" aria-label="Demonstração da ativação no app">
-      <div class="titulo-jan"><span>AVANTIPACK</span><span class="bts" aria-hidden="true">–&nbsp;□&nbsp;✕</span></div>
+      <div class="titulo-jan"><span class="tt"><img src="../img/simbolo.svg" alt="">AVANTIPACK Pro</span><span class="bts" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M1.5 1.5h7v7h-7z"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></i></span></div>
       <div class="corpo" id="corpo">
         <nav class="menu" aria-hidden="true">
           <div class="logo"><img src="../img/simbolo.svg" alt=""><span><img class="nm" src="../img/nome_escuro.svg" alt=""></span></div>
-          <div class="m sel" id="m-painel">Painel</div>
-          <div class="g">Desempenho</div><div class="m">Otimização</div><div class="m">Jogos</div>
-          <div class="g">Cuidados</div><div class="m">Manutenção</div>
-          <div class="g">Conta</div><div class="m" id="m-licenca">Licença</div>
+          <div class="m sel" id="m-painel"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>Visão geral</div>
+          <div class="m"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.5 3.5 9h4L7 14.5 12.5 7h-4z"/></svg>Otimizar</div>
+          <div class="m"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4.5h6a3.5 3.5 0 0 1 0 7c-1 0-1.6-.8-2.2-1.5H7.2C6.6 10.7 6 11.5 5 11.5a3.5 3.5 0 0 1 0-7zM4.5 8h2M5.5 7v2M10.5 7.5h.01M11.5 8.5h.01"/></svg>Jogos</div>
+          <div class="m"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4 11V8M7 11V5M10 11V7M13 11V3.5"/></svg>Medir</div>
+          <div class="m"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5a3 3 0 0 0-3 4L2.8 11.2a1.4 1.4 0 0 0 2 2L9.5 8.5a3 3 0 0 0 4-3l-1.8 1.8-2-.5-.5-2z"/></svg>Manutenção</div>
+          <div class="m"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v3h3"/></svg>Restauração</div>
+          <div class="pe"><div class="m" id="m-licenca"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5a3.5 3.5 0 1 1-2.6 5.8L2.5 13.2v.8h2v-1.5h1.5V11h1.5l.9-.9A3.5 3.5 0 0 1 10 2.5zM11 5h.01"/></svg>Licença</div><em class="selo"><span class="g">Grátis</span><span class="p">Pro</span></em></div>
         </nav>
         <div class="tela">
+          <svg class="marca-fundo" viewBox="14 16 72 68" aria-hidden="true"><path d="M14 84 L41 16 L58 16 L31 84 Z"/><path d="M61 37 L86 84 L69 84 L52.5 53 Z"/><path d="M37 61 L66 61 L60.5 71 L33 71 Z"/></svg>
           <section class="vista" id="v-painel">
-            <h4>Painel</h4>
-            <p>Seu PC agora, e o que dá para melhorar.</p>
-            <div class="metricas"><div>Processador<b>19%</b></div><div>Placa de vídeo<b>40%</b></div><div>Memória<b>46%</b></div></div>
+            <h4>Visão geral</h4>
+            <p>Seu PC agora e o que dá para melhorar.</p>
+            <div class="aneis">
+              <div class="anel" style="--v:19;--c:#7ea6ff"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="val" cx="18" cy="18" r="15"/></svg><span><b>19%</b>Processador</span></div>
+              <div class="anel" style="--v:40;--c:#4cc38a"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="val" cx="18" cy="18" r="15"/></svg><span><b>40%</b>Vídeo</span></div>
+              <div class="anel" style="--v:46;--c:#a78bfa"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="val" cx="18" cy="18" r="15"/></svg><span><b>46%</b>Memória</span></div>
+            </div>
             <div class="cadeados">
-              <div>Perfil de jogo automático<em class="tag">PRO</em></div>
-              <div>Benchmark de FPS<em class="tag">PRO</em></div>
-              <div>Raio-X da BIOS<em class="tag">PRO</em></div>
+              <div><i class="tile" style="--t:#4cc38a"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4.5h6a3.5 3.5 0 0 1 0 7c-1 0-1.6-.8-2.2-1.5H7.2C6.6 10.7 6 11.5 5 11.5a3.5 3.5 0 0 1 0-7zM4.5 8h2M5.5 7v2M10.5 7.5h.01M11.5 8.5h.01"/></svg></i>Perfil de jogo automático<em class="tag">PRO</em></div>
+              <div><i class="tile" style="--t:#a78bfa"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4 11V8M7 11V5M10 11V7M13 11V3.5"/></svg></i>Benchmark de FPS<em class="tag">PRO</em></div>
+              <div><i class="tile" style="--t:#f5b544"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5a3 3 0 0 0-3 4L2.8 11.2a1.4 1.4 0 0 0 2 2L9.5 8.5a3 3 0 0 0 4-3l-1.8 1.8-2-.5-.5-2z"/></svg></i>Raio-X da BIOS<em class="tag">PRO</em></div>
             </div>
           </section>
           <section class="vista fora" id="v-licenca">
-            <h4>Já comprou? Ative aqui</h4>
-            <p>Use o e-mail da compra e o código do pedido.</p>
+            <h4>Licença</h4>
+            <p>Ative o Pro ou veja o que ele libera.</p>
             <div class="abas"><span class="aba on">Com o e-mail da compra</span><span class="aba">Com a chave</span></div>
             <div class="campos">
               <div class="campo"><label>E-mail da compra</label><div class="cx" id="c-email"></div></div>
               <div class="campo"><label>Código do pedido</label><div class="cx" id="c-ped"></div></div>
             </div>
-            <span class="btn-ativar" id="b-ativar">Ativar</span>
+            <div class="acoes"><span class="btn-ativar" id="b-ativar">Ativar</span><span class="btn-sec">Não recebi a chave</span></div>
           </section>
           <div class="festa" aria-hidden="true">
             <div class="cartao">
@@ -304,9 +379,9 @@
             <div class="brilho"></div>
           </div>
         </div>
-        <div class="cursor" id="cursor" aria-hidden="true"><div class="clique"></div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 2l13 7.5-6 1.3L7 17z" fill="#fff" stroke="#0c0e12" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+        <div class="cursor" id="cursor" aria-hidden="true"><div class="clique"></div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 2l13 7.5-6 1.3L7 17z" fill="#fff" stroke="#1b1c1f" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
       </div>
-      <figcaption class="legenda"><span>Demonstração · os dados são de exemplo</span><button type="button" id="pausar">Pausar</button></figcaption>
+      <figcaption class="legenda"><span>Demonstração do app 1.7 · os dados são de exemplo</span><button type="button" id="pausar">Pausar</button></figcaption>
     </figure>
   </div>
 
@@ -461,7 +536,7 @@
     $('v-painel').classList.remove('fora'); $('v-licenca').classList.add('fora');
     $('m-painel').classList.add('sel'); $('m-licenca').classList.remove('sel');
     $('c-email').textContent = ''; $('c-ped').textContent = '';
-    cur.style.transition = 'none'; cur.style.transform = 'translate(70%, 340px)'; void cur.offsetWidth; cur.style.transition = '';
+    cur.style.transition = 'none'; cur.style.transform = 'translate(70%, 350px)'; void cur.offsetWidth; cur.style.transition = '';
   }
   function roda() {
     zera(); if (parado) return;
